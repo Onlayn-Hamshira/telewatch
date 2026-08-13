@@ -1,0 +1,28 @@
+[package]
+name = "telewatch"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+description = "GitHub organisation webhook relay to Telegram"
+license = "MIT"
+
+[dependencies]
+actix-web = "4.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1.0"
+
+[dev-dependencies]
+actix-rt = "2.10"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
