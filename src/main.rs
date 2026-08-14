@@ -92,7 +92,11 @@ async fn main() -> std::io::Result<()> {
         }
     };
 
-    let telegram = match Telegram::new(config.telegram_token, config.telegram_chat_id) {
+    let telegram = match Telegram::new(
+        config.telegram_token,
+        config.telegram_chat_id,
+        config.telegram_thread_id,
+    ) {
         Ok(client) => client,
         Err(err) => {
             error!("telegram client: {err:#}");

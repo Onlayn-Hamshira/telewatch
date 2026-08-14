@@ -10,6 +10,8 @@ pub struct Config {
     pub webhook_secret: String,
     pub telegram_token: String,
     pub telegram_chat_id: String,
+    /// Forum topic to post into. Unset for a normal group or channel.
+    pub telegram_thread_id: Option<String>,
     pub listen: String,
 }
 
@@ -19,6 +21,9 @@ impl Config {
             webhook_secret: required("TELEWATCH_WEBHOOK_SECRET")?,
             telegram_token: required("TELEWATCH_TELEGRAM_TOKEN")?,
             telegram_chat_id: required("TELEWATCH_TELEGRAM_CHAT_ID")?,
+            telegram_thread_id: std::env::var("TELEWATCH_TELEGRAM_THREAD_ID")
+                .ok()
+                .filter(|v| !v.trim().is_empty()),
             listen: std::env::var("TELEWATCH_LISTEN")
                 .unwrap_or_else(|_| "0.0.0.0:8099".to_owned()),
         })

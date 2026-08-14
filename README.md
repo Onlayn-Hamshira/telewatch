@@ -14,7 +14,8 @@ All required; the process exits at startup if any is missing.
 |---|---|
 | `TELEWATCH_WEBHOOK_SECRET` | Shared secret, identical to the one set on the GitHub webhook |
 | `TELEWATCH_TELEGRAM_TOKEN` | Bot token from @BotFather |
-| `TELEWATCH_TELEGRAM_CHAT_ID` | Target chat or channel id (negative for channels) |
+| `TELEWATCH_TELEGRAM_CHAT_ID` | Target chat or channel id (negative for groups/channels) |
+| `TELEWATCH_TELEGRAM_THREAD_ID` | Optional. Forum topic id; omit for a normal group or channel |
 | `TELEWATCH_LISTEN` | Bind address, default `0.0.0.0:8099` |
 
 ## Endpoints
